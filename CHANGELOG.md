@@ -123,7 +123,7 @@ Initial release of Clinical-Genomics/oncorefiner, created with the [nf-core](htt
 - [#194](https://github.com/Clinical-Genomics/oncorefiner/pull/194) Made pipeline input parameters mandatory for all processes, except CADD, which remains optional. Missing any of the mandatory input parameters will cause the pipeline to fail instead of silently skipping processes.
 - [#200](https://github.com/Clinical-Genomics/oncorefiner/pull/200) Updated the genomic position sorting method in python script `prepare_cobalt_for_gens.py`.
 - [#199](https://github.com/Clinical-Genomics/oncorefiner/pull/199) Updated VEP and bcftools filtering settings to reflect new strategy.
-- [#204]("https://github.com/Clinical-Genomics/oncorefiner/pull/204") Refactored ch_snv_vcf_tbi and ch_sv_vcf_tbi to use the new parameters instead of deriving the path from the VCF
+- [#204](https://github.com/Clinical-Genomics/oncorefiner/pull/204) Refactored ch_snv_vcf_tbi and ch_sv_vcf_tbi to use the new parameters instead of deriving the path from the VCF
 
 ### `Fixed`
 
