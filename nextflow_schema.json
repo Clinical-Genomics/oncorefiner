@@ -203,7 +203,7 @@
                 "linx_breakends_tsv",
                 "linx_sv_tsv",
                 "snv_vcf_tbi",
-                "sv_vcf_tbi",
+                "sv_vcf_tbi"
             ]
         },
         "reference_genome_options": {
