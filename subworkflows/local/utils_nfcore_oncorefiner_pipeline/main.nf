@@ -348,7 +348,7 @@ def channelFromTabularFile(tabularFilePath, schemaFilePath, collectChannel = tru
 
 def customParamsValidation() {
     checkGenomeVersionMatchesGenome()
-    checkAllNormalFiles()
+    validateNormalFiles()
 }
 
 /**
@@ -366,22 +366,43 @@ def checkGenomeVersionMatchesGenome() {
 }
 
 /**
- * Checks that if any normal file is provided, all of them should be provided.
- * If not, an error is thrown indicating which files are missing.
- * If none of the normal files are provided, no error is thrown.
- * @param normalFiles Map of parameter name to value, e.g. [bam_normal: params.bam_normal]
+ * Checks if any normal files are provided.
+ * @return true if one or more normal files are provided, false otherwise.
+ * @param normal_files_map Map of parameter name to value.
  */
-def checkAllNormalFiles() {
-    def normalFiles = [
+def checkAnyNormalFiles(Map normal_files_map) {
+     return normal_files_map.any { _name, file -> file }
+}
+
+/**
+ * Check that all normal files are provided and reports any missing values.
+ * @param normal_files_map Map of parameter name to its value.
+ */
+def checkAllNormalFiles(Map normal_files_map) {
+    def missing = normal_files_map.findAll { _name, file -> !file }.keySet()
+    if (missing) {
+        error "When providing normal files, all of them must be provided. " +
+              "Missing: ${missing.collect { "--${it}" }.join(', ')}."
+    }
+}
+
+/**
+ * Ensures that if any normal files are provided, all required normal files are present.
+ * If all normal files are missing, validation of normal files is skipped and no error is thrown.
+ */
+def validateNormalFiles() {
+
+    def normal_files_map = [
         sample_id_normal: params.sample_id_normal,
         bam_normal: params.bam_normal,
         bai_normal: params.bai_normal,
         cobalt_ratio_pcf_normal: params.cobalt_ratio_pcf_normal
     ]
-    def missing = normalFiles.findAll { _name, file -> !file }.keySet()
 
-    if (missing && missing.size() < normalFiles.size()) {
-        error "When providing normal files, all of them must be provided. " +
-              "Missing: ${missing.collect { "--${it}" }.join(', ')}."
+    // If no normal files are provided, skip further validation.
+    if (!checkAnyNormalFiles(normal_files_map)) {
+        return
     }
+    // Otherwise, check that **all** normal files are provided.
+    checkAllNormalFiles(normal_files_map)
 }
