@@ -65,6 +65,7 @@ Initial release of Clinical-Genomics/oncorefiner, created with the [nf-core](htt
 - [#197](https://github.com/Clinical-Genomics/oncorefiner/pull/197) Added `checkGenomeVersionMatchesGenome` utils function to validate that `genome_version_number` parameter matches `genome`.
 - [#201](https://github.com/Clinical-Genomics/oncorefiner/pull/201) Added a centralised parameter validation by introducing a `customParamsValidation` wrapper function that calls all individual parameter validation functions.
 - [#204](https://github.com/Clinical-Genomics/oncorefiner/pull/204) Added snv_vcf_tbi and sv_vcf_tbi parameters for VCF index files.
+- [#205](https://github.com/Clinical-Genomics/oncorefiner/pull/205) Updated README, usage and output documentation for external users.
 
 ### `Changed`
 
