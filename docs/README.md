@@ -8,3 +8,5 @@ The Clinical-Genomics/oncorefiner documentation is split into the following page
   - An overview of the different results produced by the pipeline and how to interpret them.
 - [Parameters](parameters.md)
   - An overview of all available parameters for the pipeline.
+- [Contributing](CONTRIBUTING.md)
+  - Guidelines for developers.
