@@ -48,7 +48,7 @@ All analyses run on every case:
   3. Annotate population frequencies with [SVDB](https://github.com/J35P312/SVDB).
   4. Research filter with [bcftools](https://github.com/samtools/bcftools) (no filter by default). This step aims to apply quality, population-level filtering and/or other general criteria as defined in the configuration settings.
   5. Annotate consequences with [Ensembl VEP](https://www.ensembl.org/info/docs/tools/vep/index.html).
-  6. RRank variants with [genmod score](https://github.com/Clinical-Genomics/genmod). A score is assigned to each variant based on the genmod score config file provided.
+  6. Rank variants with [genmod score](https://github.com/Clinical-Genomics/genmod). A score is assigned to each variant based on the genmod score config file provided.
   7. Clinical filter with [bcftools](https://github.com/samtools/bcftools). This step applies clinically relevant filters as defined in the configuration settings. For example, it may involve subsetting variants based on a a list of clinically relevant genes.
   8. In parallel, create one CytoSure `.cgh` file per sample with [vcf2cytosure](https://github.com/NBISweden/vcf2cytosure), from the unfiltered SVs of step 1 and read coverage computed from each BAM with [TIDDIT cov](https://github.com/SciLifeLab/TIDDIT).
 - **Copy-number variants** (input: PURPLE CNV, AMBER and COBALT files)
