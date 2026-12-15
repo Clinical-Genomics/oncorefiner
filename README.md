@@ -14,7 +14,7 @@
 
 ## Introduction
 
-**Clinical-Genomics/oncorefiner** is a Nextflow pipeline that post-processes the results of [nf-core/oncoanalyser](https://github.com/nf-core/oncoanalyser) for clinical interpretation of cancer whole-genome sequencing. It does not call variants. It takes the variant calls, copy-number results and alignments produced by Oncoanalyser for one case (tumor-only or tumor/normal) and annotates, ranks and filters them, and produces files for visualisation and storage.
+**Clinical-Genomics/oncorefiner** is a Nextflow pipeline performing post-processing of the results from [nf-core/oncoanalyser](https://github.com/nf-core/oncoanalyser), for clinical interpretation of cancer whole-genome sequencing. It does not call variants. It takes the variant calls, copy-number results and alignments produced by Oncoanalyser for one case (tumor-only or tumor-normal) and annotates, ranks and filters them, and produces files for visualisation and storage.
 
 ### Supported Oncoanalyser version
 
