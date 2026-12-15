@@ -16,7 +16,7 @@ This page describes the files produced by the pipeline. All paths are relative t
 
 ## Which VCF to use
 
-Both SNVs and SVs come out at three stages. Each stage contains all the annotations of the previous one.
+Both SNVs and SVs produce output VCFs at three stages. The VCF from each stage contains all the annotations of the previous one.
 
 | Stage             | SNV file                                          | SV file                                          | Content                                                       |
 | ----------------- | ------------------------------------------------- | ------------------------------------------------ | ------------------------------------------------------------- |
