@@ -79,7 +79,7 @@ Processing steps, in order:
 3. [CADD](https://github.com/kircherlab/CADD-scripts/) scores indels and adds the scores to the VCF (only if `cadd_resources` is set).
 4. [Ensembl VEP](https://www.ensembl.org/info/docs/tools/vep/index.html)
 5. [genmod score](https://github.com/Clinical-Genomics/genmod) scores each variant with the rank model in `genmod_score_config_snv` and adds the INFO fields `RankScore`, `RankScoreNormalized`, `RankScoreMinMax` and `RankResult`.
-6. bcftools view applies the clinical filter
+6. bcftools view applies the clinical filter, which can be specified with the parameter `extra_args_snv_clinical_filter` or through `ext.args`.
 
 ## SVs
 
