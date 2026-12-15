@@ -39,7 +39,7 @@ work                # Directory containing the nextflow working files
 # Other nextflow hidden files, eg. history of pipeline runs and old logs.
 ```
 
-### Tumor/normal and tumor-only mode
+### Tumor-normal and tumor-only mode
 
 The mode is set by the inputs you give:
 
