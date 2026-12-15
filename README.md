@@ -40,6 +40,8 @@ All analyses run on every case:
   4. Annotate consequences with [Ensembl VEP](https://www.ensembl.org/info/docs/tools/vep/index.html).
   5. Rank variants with [genmod score](https://github.com/Clinical-Genomics/genmod). A score is assigned to each variant based on the genmod score config file provided.
   6. Clinical filter with [bcftools](https://github.com/samtools/bcftools). This step applies clinically relevant filters as defined in the configuration settings. For example, it may involve subsetting variants based on a a list of clinically relevant genes.
+ 
+  
 - **Structural variants** (input: PURPLE SV VCF; LINX fusion, breakends and svs files)
   1. Convert ESVEE breakend notation to symbolic alleles (`<DEL>`, `<DUP>`, `<INV>`, `<INS>`) with `END`; single breakends become `BND`.
   2. Add LINX fusion annotations (`FUSION_NAME`, `REPORTED`) to SV VCF.
