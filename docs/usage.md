@@ -193,7 +193,7 @@ CADD scoring of indels runs only when `cadd_resources` is set. Provide the CADD 
 
 Each variant type is filtered twice with `bcftools view`:
 
-- **Research filter**, before VEP. No filter is applied by default. Add one for SNVs with `extra_args_snv_research_filter`, e.g. `--include 'FILTER="PASS"'`.
+- **Research filter**, before VEP. No filter is applied by default. Add one for SNVs with `extra_args_snv_research_filter`, or use `ext.args`, e.g. `--include 'FILTER="PASS"'`.
 - **Clinical filter**, after ranking. By default it keeps variants flagged `REPORTED` (PURPLE driver catalogue for SNVs, LINX reported fusions for SVs)
 
 VEP options can be extended with `extra_args_snv_vep` and `extra_args_sv_vep`. To change any other tool argument, see [customising tool arguments](https://nf-co.re/docs/running/configuration/nextflow-for-your-system#modifying-tool-arguments).
