@@ -22,7 +22,7 @@
 | ----------- | -------------------- |
 | `dev`       | `3.0.0`              |
 
-Oncorefiner reads Oncoanalyser output files directly, so it depends on their file names and formats. Use the Oncoanalyser version listed above. Other versions have not been validated; if you use one, check the results carefully.
+Oncorefiner reads Oncoanalyser output files directly, so it depends on the file formats. Use the Oncoanalyser version listed above. Other versions have not been validated; if you use one, check the results carefully.
 
 > [!NOTE]
 > The small test dataset used by `-profile test` was generated with an earlier hmftools release (PURPLE 4.2, ESVEE 1.1.2). It is meant to check that the pipeline runs, not to validate results.
