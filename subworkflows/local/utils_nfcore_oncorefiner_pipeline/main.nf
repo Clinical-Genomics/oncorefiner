@@ -370,7 +370,7 @@ def checkGenomeVersionMatchesGenome() {
  * @return true if one or more normal files are provided, false otherwise.
  * @param normal_files_map Map of parameter name to value.
  */
-def checkAnyNormalFiles(Map normal_files_map) {
+def anyNormalFiles(Map normal_files_map) {
      return normal_files_map.any { _name, file -> file }
 }
 
@@ -399,10 +399,10 @@ def validateNormalFiles() {
         cobalt_ratio_pcf_normal: params.cobalt_ratio_pcf_normal
     ]
 
-    // If no normal files are provided, skip further validation.
-    if (!checkAnyNormalFiles(normal_files_map)) {
-        return
+   // Check if any normal files are provided. If so, validate that all required normal files are present.
+    if (anyNormalFiles(normal_files_map)) {
+        checkAllNormalFiles(normal_files_map)
+
+     // If no normal files are provided, skip further validation.
     }
-    // Otherwise, check that **all** normal files are provided.
-    checkAllNormalFiles(normal_files_map)
 }
