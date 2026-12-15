@@ -2,7 +2,7 @@
 
 ## Introduction
 
-This page describes the files produced by the pipeline. All paths are relative to the output directory given with `--outdir`. In file names, `<case_id>` and `<sample_id>` are the values of the `case_id`, `sample_id_tumor` and `sample_id_normal` parameters, and `<sample_type>` is `tumor` or `normal`. Normal-sample files are only produced in tumor/normal mode.
+This page describes the files produced by the pipeline. All paths are relative to the output directory given with `--outdir`. In file names, `<case_id>` and `<sample_id>` are the values of the `case_id`, `sample_id_tumor` and `sample_id_normal` parameters, and `<sample_type>` is `tumor` or `normal`. Normal-sample files are only produced in tumor-normal mode.
 
 ```
 <outdir>/
