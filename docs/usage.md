@@ -117,7 +117,7 @@ All resources must match the genome build given with `--genome`. The pipeline do
 | `fasta`, `fai`                                      | FASTA and `.fai` index                                   | BAM to CRAM conversion, VEP                      |
 | `vcfanno_toml`                                      | [vcfanno](https://github.com/brentp/vcfanno) TOML config | SNV annotation                                   |
 | `vcfanno_resources`                                 | Text file, one path per line                             | Files referenced in the TOML, with their indexes |
-| `vcfanno_lua`                                       | Lua file                                                 | Custom vcfanno operations                        |
+| `vcfanno_lua`                                       | vcfanno lua file                                                 | Custom vcfanno operations                        |
 | `svdb_query_dbs`                                    | CSV/TSV/JSON/YAML table                                  | SV population frequencies with SVDB              |
 | `vep_cache`, `vep_cache_version`                    | VEP **merged** cache, directory or `.tar.gz`             | SNV and SV consequence annotation                |
 | `vep_plugin_files`                                  | CSV/TSV/JSON/YAML table with header `vep_files`          | Data files for VEP plugins (optional)            |
