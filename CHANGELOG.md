@@ -125,7 +125,7 @@ Initial release of Clinical-Genomics/oncorefiner, created with the [nf-core](htt
 - [#199](https://github.com/Clinical-Genomics/oncorefiner/pull/199) Updated VEP and bcftools filtering settings to reflect new strategy.
 - [#204](https://github.com/Clinical-Genomics/oncorefiner/pull/204) Refactored ch_snv_vcf_tbi and ch_sv_vcf_tbi to use the new parameters instead of deriving the path from the VCF
 - [#207](https://github.com/Clinical-Genomics/oncorefiner/pull/207) Fixed the default `vep_cache_version` to be 115 instead of 112.
-- [#209](https://github.com/Clinical-Genomics/oncorefiner/pull/209) Made the parameter `vcfanno_lua` optional and removed the initialization of it to an empty file in the test-dataset repo from `test_base.config`.
+- [#209](https://github.com/Clinical-Genomics/oncorefiner/pull/209) Made the parameter `vcfanno_lua` optional, added a test for it in `optinal_input_stub.nf.test` and removed the initialization of it to an empty file in the test-dataset repo from `test_base.config`.
 
 ### `Fixed`
 
