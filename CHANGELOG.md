@@ -190,3 +190,4 @@ Initial release of Clinical-Genomics/oncorefiner, created with the [nf-core](htt
 - [#179](https://github.com/Clinical-Genomics/oncorefiner/pull/179) Removed logo images `assets/nf-core-oncorefiner_logo_light.png`, `docs/images/nf-core-oncorefiner_logo_dark.png` and `docs/images/nf-core-oncorefiner_logo_light.png`
 - [#194](https://github.com/Clinical-Genomics/oncorefiner/pull/194) Removed nf-tests from `optional_inputs_stub.nf.test` for parameters that are no longer optional.
 - [#207](https://github.com/Clinical-Genomics/oncorefiner/pull/207) Removed the reinitialization of `vep_cache_version` in `test_base.config`.
+- [#208](https://github.com/Clinical-Genomics/oncorefiner/pull/208) Removed `add_pr_checklist_comment` and `conventional_pr_title` GitHub workflows.
