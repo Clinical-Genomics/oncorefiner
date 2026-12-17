@@ -14,57 +14,78 @@
 
 ## Introduction
 
-**Clinical-Genomics/oncorefiner** is a customizable post-processing and extension layer for [nf-core/Oncoanalyser](https://github.com/nf-core/oncoanalyser) that adapts its outputs according to clinical and operational needs, adds missing analyses, and ensures flexibility for evolving standards while retaining Oncoanalyser's robust core. The pipeline can be split into processes for CNVs, SNVs, SVs, QC and BAM compression.
+**Clinical-Genomics/oncorefiner** is a Nextflow pipeline performing post-processing of the results from [nf-core/oncoanalyser](https://github.com/nf-core/oncoanalyser), for clinical interpretation of cancer whole-genome sequencing. It does not call variants. It takes the variant calls, copy-number results and alignments produced by Oncoanalyser for one case (tumor-only or tumor-normal) and annotates, ranks and filters them, and produces files for visualisation and storage.
 
-<img alt="nf-metro" src="docs/images/metro_map_light.svg">
+### Supported Oncoanalyser version
 
-<!-- TODO: Add information about the processes and the output when the architecture of the pipeline is decided and the information is clear.
+| oncorefiner | nf-core/oncoanalyser |
+| ----------- | -------------------- |
+| `dev`       | `3.0.0`              |
 
-### Workflow diagram
+Oncorefiner reads Oncoanalyser output files directly, so it depends on the file formats. Use the Oncoanalyser version listed above. Other versions have not been validated; if you use one, check the results carefully.
 
-<!-- TODO nf-core: Include a figure that guides the user through the major workflow steps. Many nf-core
-     workflows use the "tube map" design for that. See https://nf-co.re/docs/community/brand/workflow-schematics#examples for examples.   -->
+> [!NOTE]
+> The small test dataset used by `-profile test` was generated with an earlier hmftools release (PURPLE 4.2, ESVEE 1.1.2). It is meant to check that the pipeline runs, not to validate results.
 
-- CNVs
-  1. Generate interactive CNV html report using [`rmarkdownnotebook`](https://rmarkdown.rstudio.com/), and the script `assets/cnv_report.Rmd`, based on the result files from `oncoanalyser`: ` *.purple.cnv.gene.tsv` and `*.purple.cnv.somatic.tsv`.
-  1. Prepare files from Oncoanalysers [`AMBER`](https://github.com/hartwigmedical/hmftools/tree/master/amber) and [`COBALT`](https://github.com/hartwigmedical/hmftools/tree/master/cobalt) for visualization using GENS using cutom scripts `PREPARE_AMBER_FOR_GENS` and `PREPARE_COBALT_FOR_GENS` which is wrapped in the subworkflow `PREPARE_AMBER_COBALT_FOR_GENS`.
+## Pipeline summary
 
-- SNVs
-  1.  Annotate the SNV output from Oncoanalyser's [`PURPLE`](https://github.com/hartwigmedical/hmftools/tree/master/purple) `*.tumor.purple.somatic.vcf.gz` using [`Vcfanno`](https://github.com/brentp/vcfanno). Intended for local/custom annotation using external databases such as for example GNOMAD, CADD or SweGen (custom configuration settings).
-  1.  Filter with [`bcftools`](https://github.com/samtools/bcftools). This step aims to apply quality, population-level filtering and/or other general criteria as defined in the configuration settings.
-  1.  Annotate with [`CADD`](https://github.com/kircherlab/CADD-scripts/). This step annotates indels using CADD resources.
-  1.  Annotate with [`Ensembl VEP`](https://www.ensembl.org/info/docs/tools/vep/index.html).
-  1.  Rank variants and annotate with [`Genmod score`](https://github.com/Clinical-Genomics/genmod). A score is assigned to each variant based on the genmod score config file provided. Annotation with the score is added to the output vcf file.
-  1.  Filter with [`bcftools`](https://github.com/samtools/bcftools). This step applies clinically relevant filters as defined in the configuration settings. For example, it may involve subsetting variants based on a a list of clinically relevant genes.
+<img alt="oncorefiner metro map" src="docs/images/metro_map_light.svg">
 
-- SVs
-  1.  Annotate the SV output from Oncoanalyser's [`PURPLE`](https://github.com/hartwigmedical/hmftools/tree/master/purple): `*.tumor.purple.sv.vcf.gz` with fusions from LINX files using custom scripts in `vcf_annotate_linx_fusions`.
-  1.  Annotate VCF with external databases such as for example GNOMAD or SweGen (custom configuration settings) using [`SVDB`](https://github.com/J35P312/SVDB).
-  1.  Filter with [`bcftools`](https://github.com/samtools/bcftools). This step aims to apply quality, population-level filtering and/or other general criteria as defined in the configuration settings.
-  1.  Annotate with [`Ensembl VEP`](https://www.ensembl.org/info/docs/tools/vep/index.html).
-  1.  Rank variants and annotate with [`Genmod score`](https://github.com/Clinical-Genomics/genmod). A score is assigned to each variant based on the genmod score config file provided. Annotation with the score is added to the output vcf file.
-  1.  Filter with [`bcftools`](https://github.com/samtools/bcftools). This step applies clinically relevant filters as defined in the configuration settings. For example, it may involve subsetting variants based on a a list of clinically relevant genes.
-  1.  Generate Cytosure files with [`vcf2cytosure`](https://github.com/NBISweden/vcf2cytosure) for visualization in Cytosure.
+All analyses run on every case:
 
-1. Present QC for raw reads ([`MultiQC`](http://multiqc.info/)).
+- **SNVs/indels** (input: PURPLE somatic VCF)
+  1. Annotate with population frequencies and other custom resources using [vcfanno](https://github.com/brentp/vcfanno).
+  2. Research filter with [bcftools](https://github.com/samtools/bcftools) (no filter by default). This step aims to apply quality, population-level filtering and/or other general criteria as defined in the configuration settings.
+  3. Score indels with [CADD](https://github.com/kircherlab/CADD-scripts/) (only if CADD resources are provided).
+  4. Annotate consequences with [Ensembl VEP](https://www.ensembl.org/info/docs/tools/vep/index.html).
+  5. Rank variants with [genmod score](https://github.com/Clinical-Genomics/genmod). A score is assigned to each variant based on the genmod score config file provided.
+  6. Clinical filter with [bcftools](https://github.com/samtools/bcftools). This step applies clinically relevant filters as defined in the configuration settings. For example, it may involve subsetting variants based on a a list of clinically relevant genes.
+ 
+  
+- **Structural variants** (input: PURPLE SV VCF; LINX fusion, breakends and svs files)
+  1. Convert ESVEE breakend notation to symbolic alleles (`<DEL>`, `<DUP>`, `<INV>`, `<INS>`) with `END`; single breakends become `BND`.
+  2. Add LINX fusion annotations (`FUSION_NAME`, `REPORTED`) to SV VCF.
+  3. Annotate population frequencies with [SVDB](https://github.com/J35P312/SVDB).
+  4. Research filter with [bcftools](https://github.com/samtools/bcftools) (no filter by default). This step aims to apply quality, population-level filtering and/or other general criteria as defined in the configuration settings.
+  5. Annotate consequences with [Ensembl VEP](https://www.ensembl.org/info/docs/tools/vep/index.html).
+  6. Rank variants with [genmod score](https://github.com/Clinical-Genomics/genmod). A score is assigned to each variant based on the genmod score config file provided.
+  7. Clinical filter with [bcftools](https://github.com/samtools/bcftools). This step applies clinically relevant filters as defined in the configuration settings. For example, it may involve subsetting variants based on a a list of clinically relevant genes.
+  8. In parallel, create one CytoSure `.cgh` file per sample with [vcf2cytosure](https://github.com/NBISweden/vcf2cytosure), from the unfiltered SVs of step 1 and read coverage computed from each BAM with [TIDDIT cov](https://github.com/SciLifeLab/TIDDIT).
+- **Copy-number variants** (input: PURPLE CNV, AMBER and COBALT files)
+  1. Generate interactive HTML CNV report built with R Markdown (`assets/cnv_report.Rmd`).
+  2. Create B-allele frequency and coverage tracks for visualization using [Gens](https://github.com/Clinical-Genomics-Lund/gens).
+- **Alignments**: convert BAM to CRAM with [samtools](https://www.htslib.org/doc/samtools-view.html).
+- **Reporting**: [MultiQC](http://multiqc.info/) report with software versions and run parameters.
 
-- Present QC using [`MultiQC`](http://multiqc.info/).
+See the [output documentation](docs/output.md) for the files each step produces.
 
-- Compress BAM and BAI files to CRAM and CRAI files using [`SAMTOOLS_VIEW`](https://www.htslib.org/doc/samtools-view.html).
+## Requirements
 
-For further information about each step and output files, please refer to the [output documentation](.github/docs/output.md).
+- [Nextflow](https://www.nextflow.io/) ≥ 25.10.4
+- Docker, Singularity/Apptainer or another container engine supported by nf-core (Conda has not being tested)
+- A completed nf-core/oncoanalyser run (see [supported version](#supported-oncoanalyser-version))
+- Reference and annotation resources for GRCh38: genome FASTA and index, a VEP cache, vcfanno and SVDB annotation databases, and genmod rank-model files. These are described in the [usage documentation](docs/usage.md#reference-and-annotation-resources).
 
-## Usage
+## Quick start
 
 > [!NOTE]
 > If you are new to Nextflow and nf-core, please refer to [this page](https://nf-co.re/docs/get_started/environment_setup/overview) on how to set-up Nextflow. Make sure to [test your setup](https://nf-co.re/docs/get_started/run-your-first-pipeline) with `-profile test` before running the workflow on actual data.
 
-Now, you can run the pipeline using:
+First check that the pipeline runs on your system with the bundled test data:
+
+```bash
+nextflow run Clinical-Genomics/oncorefiner -r dev -profile test,docker --outdir results_test
+```
+
+Use `-profile test_tumor_only,docker` for the tumor-only test case. Replace `docker` with `singularity`, `apptainer` or your institutional profile as needed.
+
+Then run on your own data with a parameter file:
 
 ```bash
 nextflow run Clinical-Genomics/oncorefiner \
+   -r dev \
    -profile <docker/singularity/.../institute> \
-   -params-file <params.yaml/params.json> \
+   -params-file params.yaml \
    --outdir <OUTDIR>
 ```
 
@@ -73,9 +94,11 @@ nextflow run Clinical-Genomics/oncorefiner \
 
 For more details and further functionality, please refer to the [usage documentation](./docs/usage.md) and the [parameter documentation](./docs/parameters.md).
 
-## Pipeline output
+## Documentation
 
-For more details about the output files and reports, please refer to the [output documentation](.github/docs/output.md).
+- [Usage](docs/usage.md): inputs, reference resources, how to run and customise the pipeline
+- [Parameters](docs/parameters.md): all parameters, generated from the pipeline schema
+- [Output](docs/output.md): output files and how to interpret them
 
 ## Credits
 
@@ -84,14 +107,16 @@ Clinical-Genomics/oncorefiner was originally written by Clinical Genomics Stockh
 We thank the following people for their extensive assistance in the development of this pipeline:
 
 - [Beatriz Sá Vinhas](https://github.com/beatrizsavinhas)
-- [Eva Caceres](https://github.com/fevac)
 - [Kristine Bilgrav Sæther](https://github.com/kristinebilgrav)
 - [Felix Lenner](https://github.com/fellen31)
 - [Mathias Johansson](https://github.com/mathiasbio)
+- [Eva Caceres](https://github.com/fevac)
+- [Emma Dizdarevic](https://github.com/emmadizdarevic)
+- [Lidi Xu](https://github.com/LDX-115)
 
 ## Contributions and Support
 
-If you would like to contribute to this pipeline, please see the [contributing guidelines](.github/CONTRIBUTING.md).
+If you would like to contribute to this pipeline, please see the [contributing guidelines](.github/CONTRIBUTING.md). Report bugs and request features through [GitHub issues](https://github.com/Clinical-Genomics/oncorefiner/issues).
 
 ## Citations
 
@@ -99,6 +124,8 @@ If you would like to contribute to this pipeline, please see the [contributing g
 <!-- If you use Clinical-Genomics/oncorefiner for your analysis, please cite it using the following doi: [10.5281/zenodo.XXXXXX](https://doi.org/10.5281/zenodo.XXXXXX) -->
 
 An extensive list of references for the tools used by the pipeline can be found in the [`CITATIONS.md`](CITATIONS.md) file.
+
+If you use oncorefiner, please also cite [nf-core/oncoanalyser](https://github.com/nf-core/oncoanalyser) and the hmftools it runs.
 
 This pipeline uses code and infrastructure developed and maintained by the [nf-core](https://nf-co.re) community, reused here under the [MIT license](https://github.com/nf-core/tools/blob/main/LICENSE).
 
