@@ -1,0 +1,91 @@
+nextflow_function {
+    name "Test normal-file validation functions"
+    script "../main.nf"
+    config "tests/nextflow.config"
+
+    test("anyNormalFiles returns false when all values are missing") {
+        function "anyNormalFiles"
+
+        when {
+            function {
+                """
+                input[0] = [
+                    sample_id_normal: null,
+                    bam_normal: null,
+                    bai_normal: null,
+                    cobalt_ratio_pcf_normal: null
+                ]
+                """
+            }
+        }
+
+        then {
+            assert function.success
+            assert function.result == false
+        }
+    }
+
+    test("anyNormalFiles returns true when a value is provided") {
+        function "anyNormalFiles"
+
+        when {
+            function {
+                """
+                input[0] = [
+                    sample_id_normal: 'test_normal_sample',
+                    bam_normal: null,
+                    bai_normal: null,
+                    cobalt_ratio_pcf_normal: null
+                ]
+                """
+            }
+        }
+
+        then {
+            assert function.success
+            assert function.result == true
+        }
+    }
+
+    test("checkAllNormalFiles succeeds when all values are provided") {
+        function "checkAllNormalFiles"
+
+        when {
+            function {
+                """
+                input[0] = [
+                    sample_id_normal: 'test_normal_sample',
+                    bam_normal: params.pipelines_testdata_base_path + 'testdata/GRCh38/subject_a.normal.redux.bam',
+                    bai_normal: params.pipelines_testdata_base_path + 'testdata/GRCh38/subject_a.normal.redux.bam.bai',
+                    cobalt_ratio_pcf_normal: params.pipelines_testdata_base_path + 'testdata/GRCh38/tumor_normal/subject_a.normal.cobalt.ratio.pcf'
+                ]
+                """
+            }
+        }
+
+        then {
+            assert function.success
+        }
+    }
+
+    test("validateNormalFiles fails when only some values are provided") {
+        function "validateNormalFiles"
+
+        when {
+            params {
+                sample_id_normal = 'test_normal_sample'
+                bam_normal = params.pipelines_testdata_base_path + 'testdata/GRCh38/subject_a.normal.redux.bam'
+                bai_normal = null
+                cobalt_ratio_pcf_normal = null
+            }
+        }
+
+        then {
+            def expectedMessage = "When providing normal files, all of them must be provided. Missing: --bai_normal, --cobalt_ratio_pcf_normal."
+            assertAll(
+                { assert function.failed },
+                { assert function.stdout.contains(expectedMessage) }
+            )
+        }
+    }
+}
