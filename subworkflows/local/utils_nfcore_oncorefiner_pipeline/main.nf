@@ -375,7 +375,7 @@ def anyNormalFiles(Map normal_files_map) {
 }
 
 /**
- * Check that all normal files are provided and reports any missing values.
+ * Checks that all normal files are provided and reports any missing values.
  * @param normal_files_map Map of parameter name to its value.
  */
 def checkAllNormalFiles(Map normal_files_map) {
