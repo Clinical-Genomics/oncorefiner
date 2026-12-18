@@ -89,7 +89,7 @@ workflow PROCESS_SNVS {
             .map { meta, vcf ->
                 tuple(meta, vcf, [])
             }
-            .set { ch_vep_snv_in }
+            .set { ch_ensembl_vep_in }
 
         ch_cadd_vcf = ANNOTATE_CADD.out.vcf
         ch_cadd_tbi = ANNOTATE_CADD.out.tbi
@@ -103,12 +103,12 @@ workflow PROCESS_SNVS {
             .map { meta, vcf ->
                 tuple(meta, vcf, [])
             }
-            .set { ch_vep_snv_in }
+            .set { ch_ensembl_vep_in }
     }
 
 
     ENSEMBLVEP_VEP (
-        ch_vep_snv_in,
+        ch_ensembl_vep_in,
         val_genome,
         val_species,
         val_vep_cache_version,
