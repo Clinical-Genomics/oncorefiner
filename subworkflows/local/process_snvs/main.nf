@@ -85,11 +85,10 @@ workflow PROCESS_SNVS {
             ch_cadd_prescored_indels
         )
 
-        ANNOTATE_CADD.out.vcf
+        ch_ensembl_vep_in = ANNOTATE_CADD.out.vcf
             .map { meta, vcf ->
                 tuple(meta, vcf, [])
             }
-            .set { ch_ensembl_vep_in }
 
         ch_cadd_vcf = ANNOTATE_CADD.out.vcf
         ch_cadd_tbi = ANNOTATE_CADD.out.tbi
@@ -99,11 +98,10 @@ workflow PROCESS_SNVS {
         ch_cadd_tbi = channel.empty()
 
         // Annotate with VEP
-        BCFTOOLS_VIEW_RESEARCH.out.vcf
+        ch_ensembl_vep_in = BCFTOOLS_VIEW_RESEARCH.out.vcf
             .map { meta, vcf ->
                 tuple(meta, vcf, [])
             }
-            .set { ch_ensembl_vep_in }
     }
 
 
