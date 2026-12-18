@@ -97,7 +97,6 @@ workflow PROCESS_SNVS {
         ch_cadd_vcf = channel.empty()
         ch_cadd_tbi = channel.empty()
 
-        // Annotate with VEP
         ch_ensembl_vep_in = BCFTOOLS_VIEW_RESEARCH.out.vcf
             .map { meta, vcf ->
                 tuple(meta, vcf, [])
