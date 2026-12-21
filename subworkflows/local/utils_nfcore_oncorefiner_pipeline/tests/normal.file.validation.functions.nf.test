@@ -24,7 +24,7 @@ nextflow_function {
         }
     }
 
-    test("checkAllNormalFiles succeeds when some values are missing") {
+    test("checkAllNormalFiles fails when some values are missing") {
         function "checkAllNormalFiles"
 
         when {
