@@ -95,7 +95,7 @@ workflow PROCESS_SNVS {
         ch_ensembl_vep_in = ANNOTATE_CADD.out.vcf
             .map { meta, vcf ->
                 tuple(meta, vcf, [])
-            }
+         }
 
         ch_cadd_vcf = ANNOTATE_CADD.out.vcf
         ch_cadd_tbi = ANNOTATE_CADD.out.tbi
