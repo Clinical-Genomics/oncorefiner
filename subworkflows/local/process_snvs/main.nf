@@ -71,6 +71,13 @@ workflow PROCESS_SNVS {
 
     BCFTOOLS_VIEW_RESEARCH(ch_research_filtering_in, [], [], [])
 
+    // Annotate with VEP
+    BCFTOOLS_VIEW_RESEARCH.out.vcf
+            .map { meta, vcf ->
+                tuple(meta, vcf, [])
+            }
+            .set { ch_vep_snv }
+
     // ANNOTATE WITH CADD - currently depends on val_cadd_resources - could be improved?
     if (val_cadd_resources) {
 
@@ -85,10 +92,9 @@ workflow PROCESS_SNVS {
             ch_cadd_prescored_indels
         )
 
-        ch_ensembl_vep_in = ANNOTATE_CADD.out.vcf
-            .map { meta, vcf ->
-                tuple(meta, vcf, [])
-            }
+        ANNOTATE_CADD.out.vcf
+            .join(ANNOTATE_CADD.out.tbi)
+            .set { ch_vep_snv }
 
         ch_cadd_vcf = ANNOTATE_CADD.out.vcf
         ch_cadd_tbi = ANNOTATE_CADD.out.tbi
@@ -96,16 +102,11 @@ workflow PROCESS_SNVS {
     else {
         ch_cadd_vcf = channel.empty()
         ch_cadd_tbi = channel.empty()
-
-        ch_ensembl_vep_in = BCFTOOLS_VIEW_RESEARCH.out.vcf
-            .map { meta, vcf ->
-                tuple(meta, vcf, [])
-            }
     }
 
 
     ENSEMBLVEP_VEP (
-        ch_ensembl_vep_in,
+        ch_vep_snv,
         val_genome,
         val_species,
         val_vep_cache_version,
