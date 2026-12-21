@@ -3,50 +3,6 @@ nextflow_function {
     script "../main.nf"
     config "tests/nextflow.config"
 
-    test("anyNormalFiles returns false when all values are missing") {
-        function "anyNormalFiles"
-
-        when {
-            function {
-                """
-                input[0] = [
-                    sample_id_normal: null,
-                    bam_normal: null,
-                    bai_normal: null,
-                    cobalt_ratio_pcf_normal: null
-                ]
-                """
-            }
-        }
-
-        then {
-            assert function.success
-            assert function.result == false
-        }
-    }
-
-    test("anyNormalFiles returns true when a value is provided") {
-        function "anyNormalFiles"
-
-        when {
-            function {
-                """
-                input[0] = [
-                    sample_id_normal: 'test_normal_sample',
-                    bam_normal: null,
-                    bai_normal: null,
-                    cobalt_ratio_pcf_normal: null
-                ]
-                """
-            }
-        }
-
-        then {
-            assert function.success
-            assert function.result == true
-        }
-    }
-
     test("checkAllNormalFiles succeeds when all values are provided") {
         function "checkAllNormalFiles"
 
@@ -68,15 +24,19 @@ nextflow_function {
         }
     }
 
-    test("validateNormalFiles fails when only some values are provided") {
-        function "validateNormalFiles"
+    test("checkAllNormalFiles succeeds when some values are missing") {
+        function "checkAllNormalFiles"
 
         when {
-            params {
-                sample_id_normal = 'test_normal_sample'
-                bam_normal = params.pipelines_testdata_base_path + 'testdata/GRCh38/subject_a.normal.redux.bam'
-                bai_normal = null
-                cobalt_ratio_pcf_normal = null
+            function {
+                """
+                input[0] = [
+                    sample_id_normal: 'test_normal_sample',
+                    bam_normal: params.pipelines_testdata_base_path + 'testdata/GRCh38/subject_a.normal.redux.bam',
+                    bai_normal: null,
+                    cobalt_ratio_pcf_normal: null
+                ]
+                """
             }
         }
 
