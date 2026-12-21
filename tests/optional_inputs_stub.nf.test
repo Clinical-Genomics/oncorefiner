@@ -50,7 +50,6 @@ nextflow_pipeline {
         then {
             assert workflow.failed
         }
-
     }
 
 }
