@@ -2,6 +2,14 @@
 
 Customizable post-processing and extension layer for Oncoanalyser that adapts its outputs according to clinical and operational needs, adds missing analyses, and ensures flexibility for evolving standards while retaining Oncoanalyser's robust core.
 
+## Workflow skip options
+
+Allows skipping certain parts of the pipeline
+
+| Parameter | Description | Type | Default | Required | Hidden |
+|-----------|-----------|-----------|-----------|-----------|-----------|
+| `skip_research_filtering` | Skip bcftools view research filtering | `boolean` |  |  |  |
+
 ## Input/output options
 
 Define where the pipeline should find input data and save output data.

@@ -5,6 +5,19 @@
     "description": "Customizable post-processing and extension layer for Oncoanalyser that adapts its outputs according to clinical and operational needs, adds missing analyses, and ensures flexibility for evolving standards while retaining Oncoanalyser's robust core.",
     "type": "object",
     "$defs": {
+        "workflow_skip_options": {
+            "title": "Workflow skip options",
+            "type": "object",
+            "description": "Allows skipping certain parts of the pipeline",
+            "properties": {
+                "skip_research_filtering": {
+                    "type": "boolean",
+                    "description": "Skip bcftools view research filtering",
+                    "fa_icon": "fas fa-check-square"
+                }
+            },
+            "fa_icon": "fas fa-fast-forward"
+        },
         "input_output_options": {
             "title": "Input/output options",
             "type": "object",
@@ -192,7 +205,9 @@
             },
             "required": [
                 "snv_vcf",
+                "snv_vcf_tbi",
                 "sv_vcf",
+                "sv_vcf_tbi",
                 "bam_tumor",
                 "bai_tumor",
                 "amber_baf_tsv_gz",
@@ -201,9 +216,7 @@
                 "cnv_segment_tsv",
                 "linx_fusion_tsv",
                 "linx_breakends_tsv",
-                "linx_sv_tsv",
-                "snv_vcf_tbi",
-                "sv_vcf_tbi"
+                "linx_sv_tsv"
             ]
         },
         "reference_genome_options": {
@@ -541,6 +554,9 @@
         }
     },
     "allOf": [
+        {
+            "$ref": "#/$defs/workflow_skip_options"
+        },
         {
             "$ref": "#/$defs/input_output_options"
         },

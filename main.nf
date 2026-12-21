@@ -76,6 +76,7 @@ workflow CLINICALGENOMICS_ONCOREFINER {
     val_vep_cache                   // string:  [mandatory]  path to vep cache tar gzip file
     val_vep_cache_version           // string:  [optional]  version of vep cache to use (e.g. "107")
     val_vep_plugin_files            // string:  [optional]  path to file containing paths to vep plugin files (one per line)
+    val_skip_research_filtering       // boolean: [required]  whether to skip research filtering step (default false)
 
     main:
 
@@ -226,6 +227,7 @@ workflow CLINICALGENOMICS_ONCOREFINER {
         val_run_genmod_score_sv,
         val_species,
         val_vep_cache_version,
+        val_skip_research_filtering
     )
 
     //
@@ -339,7 +341,8 @@ workflow {
         params.vcfanno_toml,
         params.vep_cache,
         params.vep_cache_version,
-        params.vep_plugin_files
+        params.vep_plugin_files,
+        params.skip_research_filtering
     )
 
     //

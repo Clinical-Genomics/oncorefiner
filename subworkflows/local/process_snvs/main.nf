@@ -48,6 +48,7 @@ workflow PROCESS_SNVS {
     val_run_genmod_score_snv   // boolean: [required]  whether to skip VCF_ANNOTATE_SCORE_GENMOD process for SNVs
     val_species                // string:  [required]  species (e.g. "homo_sapiens")
     val_vep_cache_version      // string:  [required]  version of vep cache to use (e.g. "107")
+    val_skip_research_filtering // boolean: [required]  whether to skip research filtering
 
     main:
     // Annotate with custom databases
@@ -61,7 +62,7 @@ workflow PROCESS_SNVS {
 
     VCFANNO (ch_vcfanno_in, ch_vcfanno_toml, ch_vcfanno_lua, ch_vcfanno_resources)
 
-    // Research filtering
+    // Optional research filtering
     VCFANNO.out.vcf
         .join(VCFANNO.out.tbi)
         .map { meta, vcf, tbi ->
@@ -69,22 +70,21 @@ workflow PROCESS_SNVS {
             }
         .set { ch_research_filtering_in }
 
-    BCFTOOLS_VIEW_RESEARCH(ch_research_filtering_in, [], [], [])
-
-    // Annotate with VEP
-    BCFTOOLS_VIEW_RESEARCH.out.vcf
-            .map { meta, vcf ->
-                tuple(meta, vcf, [])
-            }
-            .set { ch_vep_snv }
+    if (val_skip_research_filtering) { // Skip research filtering is true
+        ch_annotation_in = ch_research_filtering_in.map { meta, vcf, _tbi ->
+            tuple(meta, vcf)
+        }
+    }
+    else {
+        BCFTOOLS_VIEW_RESEARCH(ch_research_filtering_in, [], [], [])
+        ch_annotation_in = BCFTOOLS_VIEW_RESEARCH.out.vcf
+    }
 
     // ANNOTATE WITH CADD - currently depends on val_cadd_resources - could be improved?
     if (val_cadd_resources) {
 
-        ch_cadd_in = BCFTOOLS_VIEW_RESEARCH.out.vcf
-
         ANNOTATE_CADD (
-            ch_cadd_in,
+            ch_annotation_in,
             val_genome,
             ch_genome_fai,
             ch_cadd_header,
@@ -92,9 +92,10 @@ workflow PROCESS_SNVS {
             ch_cadd_prescored_indels
         )
 
-        ANNOTATE_CADD.out.vcf
-            .join(ANNOTATE_CADD.out.tbi)
-            .set { ch_vep_snv }
+        ch_ensembl_vep_in = ANNOTATE_CADD.out.vcf
+            .map { meta, vcf ->
+                tuple(meta, vcf, [])
+         }
 
         ch_cadd_vcf = ANNOTATE_CADD.out.vcf
         ch_cadd_tbi = ANNOTATE_CADD.out.tbi
@@ -102,11 +103,15 @@ workflow PROCESS_SNVS {
     else {
         ch_cadd_vcf = channel.empty()
         ch_cadd_tbi = channel.empty()
+
+        ch_ensembl_vep_in = ch_annotation_in
+            .map { meta, vcf ->
+                tuple(meta, vcf, [])
+            }
     }
 
-
     ENSEMBLVEP_VEP (
-        ch_vep_snv,
+        ch_ensembl_vep_in,
         val_genome,
         val_species,
         val_vep_cache_version,
