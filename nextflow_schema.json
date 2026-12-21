@@ -396,7 +396,6 @@
                 "vep_cache",
                 "vcfanno_resources",
                 "vcfanno_toml",
-                "vcfanno_lua",
                 "svdb_query_dbs",
                 "genmod_score_config_snv",
                 "genmod_score_config_sv"
