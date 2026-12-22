@@ -125,6 +125,9 @@ Initial release of Clinical-Genomics/oncorefiner, created with the [nf-core](htt
 - [#200](https://github.com/Clinical-Genomics/oncorefiner/pull/200) Updated the genomic position sorting method in python script `prepare_cobalt_for_gens.py`.
 - [#199](https://github.com/Clinical-Genomics/oncorefiner/pull/199) Updated VEP and bcftools filtering settings to reflect new strategy.
 - [#204](https://github.com/Clinical-Genomics/oncorefiner/pull/204) Refactored ch_snv_vcf_tbi and ch_sv_vcf_tbi to use the new parameters instead of deriving the path from the VCF
+- [#207](https://github.com/Clinical-Genomics/oncorefiner/pull/207) Fixed the default `vep_cache_version` to be 115 instead of 112.
+- [#209](https://github.com/Clinical-Genomics/oncorefiner/pull/209) Made the parameter `vcfanno_lua` optional, added a test for it in `optinal_input_stub.nf.test` and removed the initialization of it to an empty file in the test-dataset repo from `test_base.config`.
+- [#210](https://github.com/Clinical-Genomics/oncorefiner/pull/210) Refactored the initialization of the input channel for `ENSEMBLVEP_VEP` to be handled by the if/else statement of `ANNOTATE_CADD` and renamed it to `ch_ensembl_vep_in`.
 
 ### `Fixed`
 
@@ -189,3 +192,5 @@ Initial release of Clinical-Genomics/oncorefiner, created with the [nf-core](htt
 - [#172](https://github.com/Clinical-Genomics/oncorefiner/pull/172) Removed publishDir from `annotate_cadd.config` and `modules.config`
 - [#179](https://github.com/Clinical-Genomics/oncorefiner/pull/179) Removed logo images `assets/nf-core-oncorefiner_logo_light.png`, `docs/images/nf-core-oncorefiner_logo_dark.png` and `docs/images/nf-core-oncorefiner_logo_light.png`
 - [#194](https://github.com/Clinical-Genomics/oncorefiner/pull/194) Removed nf-tests from `optional_inputs_stub.nf.test` for parameters that are no longer optional.
+- [#207](https://github.com/Clinical-Genomics/oncorefiner/pull/207) Removed the reinitialization of `vep_cache_version` in `test_base.config`.
+- [#208](https://github.com/Clinical-Genomics/oncorefiner/pull/208) Removed `add_pr_checklist_comment` and `conventional_pr_title` GitHub workflows.

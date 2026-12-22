@@ -66,13 +66,13 @@ Annotation related files and options required for the workflow.
 
 | Parameter | Description | Type | Default | Required | Hidden |
 |-----------|-----------|-----------|-----------|-----------|-----------|
-| `vep_cache_version` | Specify the version of the VEP cache provided to the `--vep_cache` option. | `integer` | 112 | True |  |
+| `vep_cache_version` | Specify the version of the VEP cache provided to the `--vep_cache` option. | `integer` | 115 | True |  |
 | `vep_cache` | Path to vep's cache directory. <details><summary>Help</summary><small>If no directory path is passed, vcf files will not be annotated by vep.</small></details>| `string` |  | True |  |
 | `vep_plugin_files` | Databases used by both named and custom plugins to annotate variants. <details><summary>Help</summary><small>Path to a CSV/TSV/JSON/YAML file with vep_files as header, and then the absolute paths to databases and their indices used by VEP's custom and named plugins resources defined within the vcfanno toml file.</small></details>| `string` |  |  |  |
 | `vcfanno_extra` | Path to a VCF file containing annotations. <details><summary>Help</summary><small>Can be used to supply case-specific annotations in addition to those provided using --vcfanno_resources</small></details>| `string` |  |  |  |
 | `vcfanno_resources` | Path to a file containing the absolute paths to resources defined within the vcfanno toml file. One line per resource. <details><summary>Help</summary><small>If no file is passed, default configurations will be used according to genome build within the context of the pipeline.</small></details>| `string` |  | True |  |
 | `vcfanno_toml` | Path to the vcfanno toml file. <details><summary>Help</summary><small>If no toml is passed, default configurations will be used according to genome build within the context of the pipeline.</small></details>| `string` |  | True |  |
-| `vcfanno_lua` | Path to the vcfanno lua file. <details><summary>Help</summary><small>Custom operations file (lua). For use when the built-in ops don't supply the needed reduction.</small></details>| `string` |  | True |  |
+| `vcfanno_lua` | Path to the vcfanno lua file. <details><summary>Help</summary><small>Custom operations file (lua). For use when the built-in ops don't supply the needed reduction.</small></details>| `string` |  |  |  |
 | `svdb_query_dbs` | Databases used for structural variant annotation in vcf format. <details><summary>Help</summary><small>Path to CSV, TSV, JSON or YAML file containing information about the databases used for structural variant annotation.</small></details>| `string` |  | True |  |
 | `extra_args_cadd_annotate` | Extra arguments for `ANNOTATE_CADD:BCFTOOLS_ANNOTATE_INDELS`. | `string` |  |  |  |
 | `extra_args_snv_clinical_filter` | Extra arguments for `PROCESS_SNVS:BCFTOOLS_VIEW_CLINICAL`. | `string` |  |  |  |

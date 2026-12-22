@@ -52,4 +52,34 @@ nextflow_pipeline {
         }
     }
 
+    test("With `vcfanno_lua` file provided with '-profile test' - stub") {
+
+        options "-stub"
+
+        when {
+            params {
+                outdir = "$outputDir"
+                pipelines_testdata_base_path = 'https://raw.githubusercontent.com/Clinical-Genomics/test-datasets/77798d5310101923d41a184e22fd2e3f3391857d/'
+                vcfanno_lua = params.pipelines_testdata_base_path + 'reference/GRCh38/vcfanno_functions.lua'
+            }
+        }
+
+        then {
+            // stable_name: All files + folders in ${params.outdir}/ with a stable name
+            def stable_name = getAllFilesFromDir(params.outdir, relative: true, includeDir: true, ignore: ['pipeline_info/*.{html,json,txt}'])
+            // pipeline versions.yml file for multiqc from which Nextflow version is removed because we test pipelines on multiple Nextflow versions
+            def versions = removeNextflowVersion("$outputDir/pipeline_info/oncorefiner_software_mqc_versions.yml")
+            assertAll(
+                { assert workflow.success},
+                // Assert that "VCFANNO" runs when `vcfanno_lua` is provided
+                { assert "VCFANNO" in versions.keySet()},
+                { assert snapshot(
+                    // List of software versions run in the pipeline
+                    versions,
+                    // All stable file names, with a relative path
+                    stable_name,
+                ).match() }
+            )
+        }
+    }
 }
