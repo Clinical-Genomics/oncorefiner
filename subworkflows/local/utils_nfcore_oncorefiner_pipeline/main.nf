@@ -365,12 +365,23 @@ def checkGenomeVersionMatchesGenome() {
     }
 }
 
+// Returns a map of normal file parameters and their values.
+def normalFilesMap() {
+    [
+        sample_id_normal: params.sample_id_normal,
+        bam_normal: params.bam_normal,
+        bai_normal: params.bai_normal,
+        cobalt_ratio_pcf_normal: params.cobalt_ratio_pcf_normal
+    ]
+}
+
 /**
  * Checks if any normal files are provided.
  * @return true if one or more normal files are provided, false otherwise.
  * @param normal_files_map Map of parameter name to value.
  */
-def anyNormalFiles(Map normal_files_map) {
+def anyNormalFiles() {
+    def normal_files_map = normalFilesMap()
      return normal_files_map.any { _name, file -> file }
 }
 
@@ -378,7 +389,8 @@ def anyNormalFiles(Map normal_files_map) {
  * Checks that all normal files are provided and reports any missing values.
  * @param normal_files_map Map of parameter name to its value.
  */
-def checkAllNormalFiles(Map normal_files_map) {
+def checkAllNormalFiles() {
+    def normal_files_map = normalFilesMap()
     def missing = normal_files_map.findAll { _name, file -> !file }.keySet()
     if (missing) {
         error "When providing normal files, all of them must be provided. " +
@@ -392,16 +404,9 @@ def checkAllNormalFiles(Map normal_files_map) {
  */
 def validateNormalFiles() {
 
-    def normal_files_map = [
-        sample_id_normal: params.sample_id_normal,
-        bam_normal: params.bam_normal,
-        bai_normal: params.bai_normal,
-        cobalt_ratio_pcf_normal: params.cobalt_ratio_pcf_normal
-    ]
-
    // Check if any normal files are provided. If so, validate that all required normal files are present.
-    if (anyNormalFiles(normal_files_map)) {
-        checkAllNormalFiles(normal_files_map)
+    if (anyNormalFiles()) {
+        checkAllNormalFiles()
 
      // If no normal files are provided, skip further validation.
     }
