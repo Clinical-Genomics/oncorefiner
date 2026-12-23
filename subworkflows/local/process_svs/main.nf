@@ -49,6 +49,7 @@ workflow PROCESS_SVS {
     ch_sv_dbs                 // channel: [required]  path(svdb_dbs_csv)
     val_genome                // value:   [required]  genome assembly (e.g. "GRCh38")
     val_run_genmod_score_sv   // boolean: [required]  whether to skip VCF_ANNOTATE_SCORE_GENMOD process
+    val_skip_research_filtering // boolean: [required]  whether to skip research filtering for SVs
     val_species               // value:   [required]  species (e.g. "homo_sapiens")
     val_vep_cache_version     // value:   [required]  VEP cache version
     ch_vep_cache              // channel: [required]  [val(meta), path(vep_cache)]
@@ -99,18 +100,21 @@ workflow PROCESS_SVS {
             tuple(meta, vcf, []) }
         .set { ch_research_filtering_sv_in }
 
+    // Optional research filtering for SVs
+    if (val_skip_research_filtering) { // Skip research filtering is true
+        ch_vep_sv_in = ch_research_filtering_sv_in
+        }
+    else {
+        BCFTOOLS_VIEW_RESEARCH(ch_research_filtering_sv_in, [], [], [])
+        ch_vep_sv_in = BCFTOOLS_VIEW_RESEARCH.out.vcf
+            .map { meta, vcf ->
+                tuple(meta, vcf, [])
+            }
+    }
 
-    BCFTOOLS_VIEW_RESEARCH(ch_research_filtering_sv_in, [], [], [])
-
-    // VEP
-    BCFTOOLS_VIEW_RESEARCH.out.vcf
-        .map { meta, vcf ->
-                    tuple(meta, vcf, []) }
-        .set { ch_vep_sv }
-
-
+    // ANNOTATE WITH ENSEMBL VEP
     ENSEMBLVEP_VEP(
-        ch_vep_sv,
+        ch_vep_sv_in,
         val_genome,
         val_species,
         val_vep_cache_version,

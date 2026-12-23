@@ -60,6 +60,7 @@ workflow ONCOREFINER {
     val_run_genmod_score_sv         // boolean: [required]  whether to skip PROCESS_SVS:VCF_ANNOTATE_SCORE_GENMOD process for SVs
     val_species                     // string:  [required]  species (e.g. "homo_sapiens")
     val_vep_cache_version           // string:  [optional]  version of vep cache to use (e.g. "107")
+    val_skip_research_filtering     // boolean: [required]  whether to skip research filtering step (default false)
 
     main:
 
@@ -95,6 +96,7 @@ workflow ONCOREFINER {
         val_cadd_resources,
         val_genome,
         val_run_genmod_score_snv,
+        val_skip_research_filtering,
         val_species,
         val_vep_cache_version
     )
@@ -113,6 +115,7 @@ workflow ONCOREFINER {
         ch_sv_dbs,
         val_genome,
         val_run_genmod_score_sv,
+        val_skip_research_filtering,
         val_species,
         val_vep_cache_version,
         ch_vep_cache,

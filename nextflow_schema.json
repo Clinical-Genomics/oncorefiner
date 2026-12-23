@@ -5,6 +5,20 @@
     "description": "Customizable post-processing and extension layer for Oncoanalyser that adapts its outputs according to clinical and operational needs, adds missing analyses, and ensures flexibility for evolving standards while retaining Oncoanalyser's robust core.",
     "type": "object",
     "$defs": {
+        "workflow_skip_options": {
+            "title": "Workflow skip options",
+            "type": "object",
+            "description": "Allows skipping certain parts of the pipeline",
+            "properties": {
+                "skip_research_filtering": {
+                    "type": "boolean",
+                    "description": "Skip bcftools view research filtering",
+                    "default": false,
+                    "fa_icon": "fas fa-check-square"
+                }
+            },
+            "fa_icon": "fas fa-fast-forward"
+        },
         "input_output_options": {
             "title": "Input/output options",
             "type": "object",
@@ -540,6 +554,9 @@
         }
     },
     "allOf": [
+        {
+            "$ref": "#/$defs/workflow_skip_options"
+        },
         {
             "$ref": "#/$defs/input_output_options"
         },
