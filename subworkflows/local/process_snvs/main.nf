@@ -62,7 +62,7 @@ workflow PROCESS_SNVS {
 
     VCFANNO (ch_vcfanno_in, ch_vcfanno_toml, ch_vcfanno_lua, ch_vcfanno_resources)
 
-    // Optional research filtering
+    // Optional research filtering for SNVs
     VCFANNO.out.vcf
         .join(VCFANNO.out.tbi)
         .map { meta, vcf, tbi ->

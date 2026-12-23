@@ -54,6 +54,7 @@ workflow PROCESS_SVS {
     ch_vep_cache              // channel: [required]  [val(meta), path(vep_cache)]
     ch_genome_fasta           // channel: [required]  [val(meta), path(fasta)]
     ch_vep_extra_files        // channel: [optional]  [val(meta), path(vep_extra_files)]
+    val_skip_research_filtering   // boolean: [required]  whether to skip research filtering for SVs
 
     main:
 
@@ -99,18 +100,21 @@ workflow PROCESS_SVS {
             tuple(meta, vcf, []) }
         .set { ch_research_filtering_sv_in }
 
+    // Optional research filtering for SVs
+    if (val_skip_research_filtering) { // Skip research filtering is true
+        ch_vep_sv_in = ch_research_filtering_sv_in
+        }
+    else {
+        BCFTOOLS_VIEW_RESEARCH(ch_research_filtering_sv_in, [], [], [])
+        ch_vep_sv_in = BCFTOOLS_VIEW_RESEARCH.out.vcf
+            .map { meta, vcf ->
+                tuple(meta, vcf, [])
+            }
+    }
 
-    BCFTOOLS_VIEW_RESEARCH(ch_research_filtering_sv_in, [], [], [])
-
-    // VEP
-    BCFTOOLS_VIEW_RESEARCH.out.vcf
-        .map { meta, vcf ->
-                    tuple(meta, vcf, []) }
-        .set { ch_vep_sv }
-
-
+    // ANNOTATE WITH ENSEMBL VEP
     ENSEMBLVEP_VEP(
-        ch_vep_sv,
+        ch_vep_sv_in,
         val_genome,
         val_species,
         val_vep_cache_version,

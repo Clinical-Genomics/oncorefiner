@@ -99,6 +99,7 @@ nextflow_workflow {
                     file(params.pipelines_testdata_base_path + 'reference/GRCh38/LoFtool_scores.txt', checkIfExists: true),
                     file(params.pipelines_testdata_base_path + 'reference/GRCh38/pLI_values.txt', checkIfExists: true)
                 ])
+                input[17] = false
                 """
             }
         }
@@ -217,6 +218,7 @@ nextflow_workflow {
                     file(params.pipelines_testdata_base_path + 'reference/GRCh38/LoFtool_scores.txt', checkIfExists: true),
                     file(params.pipelines_testdata_base_path + 'reference/GRCh38/pLI_values.txt', checkIfExists: true)
                 ])
+                input[17] = false
                 """
             }
         }

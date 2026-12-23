@@ -119,7 +119,8 @@ workflow ONCOREFINER {
         val_vep_cache_version,
         ch_vep_cache,
         ch_genome_fasta,
-        ch_vep_extra_files
+        ch_vep_extra_files,
+        val_skip_research_filtering
     )
 
     //
