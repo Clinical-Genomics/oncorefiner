@@ -348,6 +348,7 @@ def channelFromTabularFile(tabularFilePath, schemaFilePath, collectChannel = tru
 
 def customParamsValidation() {
     checkGenomeVersionMatchesGenome()
+    validateNormalFiles()
 }
 
 /**
@@ -361,5 +362,47 @@ def checkGenomeVersionMatchesGenome() {
         error "Conflicting parameters: --genome ${params.genome} requires " +
               "--genome_version_number ${expectedGenomeVersion}, " +
               "but received ${params.genome_version_number}."
+    }
+}
+
+/**
+ * Checks if any normal files are provided.
+ * @return true if one or more normal files are provided, false otherwise.
+ * @param normal_files_map Map of parameter name to value.
+ */
+def anyNormalFiles(Map normal_files_map) {
+     return normal_files_map.any { _name, file -> file }
+}
+
+/**
+ * Checks that all normal files are provided and reports any missing values.
+ * @param normal_files_map Map of parameter name to its value.
+ */
+def checkAllNormalFiles(Map normal_files_map) {
+    def missing = normal_files_map.findAll { _name, file -> !file }.keySet()
+    if (missing) {
+        error "When providing normal files, all of them must be provided. " +
+              "Missing: ${missing.collect { "--${it}" }.join(', ')}."
+    }
+}
+
+/**
+ * Ensures that if any normal files are provided, all required normal files are present.
+ * If all normal files are missing, validation of normal files is skipped and no error is thrown.
+ */
+def validateNormalFiles() {
+
+    def normal_files_map = [
+        sample_id_normal: params.sample_id_normal,
+        bam_normal: params.bam_normal,
+        bai_normal: params.bai_normal,
+        cobalt_ratio_pcf_normal: params.cobalt_ratio_pcf_normal
+    ]
+
+   // Check if any normal files are provided. If so, validate that all required normal files are present.
+    if (anyNormalFiles(normal_files_map)) {
+        checkAllNormalFiles(normal_files_map)
+
+     // If no normal files are provided, skip further validation.
     }
 }
