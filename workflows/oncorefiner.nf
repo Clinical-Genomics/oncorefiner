@@ -96,9 +96,9 @@ workflow ONCOREFINER {
         val_cadd_resources,
         val_genome,
         val_run_genmod_score_snv,
+        val_skip_research_filtering,
         val_species,
-        val_vep_cache_version,
-        val_skip_research_filtering
+        val_vep_cache_version
     )
 
     // Process SV VCF files
@@ -115,12 +115,12 @@ workflow ONCOREFINER {
         ch_sv_dbs,
         val_genome,
         val_run_genmod_score_sv,
+        val_skip_research_filtering,
         val_species,
         val_vep_cache_version,
         ch_vep_cache,
         ch_genome_fasta,
-        ch_vep_extra_files,
-        val_skip_research_filtering
+        ch_vep_extra_files
     )
 
     //
