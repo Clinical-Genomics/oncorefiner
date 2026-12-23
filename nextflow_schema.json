@@ -13,6 +13,7 @@
                 "skip_research_filtering": {
                     "type": "boolean",
                     "description": "Skip bcftools view research filtering",
+                    "default": false,
                     "fa_icon": "fas fa-check-square"
                 }
             },

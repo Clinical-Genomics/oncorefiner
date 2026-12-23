@@ -8,7 +8,7 @@ Allows skipping certain parts of the pipeline
 
 | Parameter | Description | Type | Default | Required | Hidden |
 |-----------|-----------|-----------|-----------|-----------|-----------|
-| `skip_research_filtering` | Skip bcftools view research filtering | `boolean` |  |  |  |
+| `skip_research_filtering` | Skip bcftools view research filtering | `boolean` | False |  |  |
 
 ## Input/output options
 

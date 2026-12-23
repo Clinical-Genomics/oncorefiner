@@ -48,7 +48,7 @@ workflow PROCESS_SNVS {
     val_run_genmod_score_snv   // boolean: [required]  whether to skip VCF_ANNOTATE_SCORE_GENMOD process for SNVs
     val_species                // string:  [required]  species (e.g. "homo_sapiens")
     val_vep_cache_version      // string:  [required]  version of vep cache to use (e.g. "107")
-    val_skip_research_filtering // boolean: [required]  whether to skip research filtering
+    val_skip_research_filtering // boolean: [optional]  whether to skip research filtering
 
     main:
     // Annotate with custom databases
@@ -109,7 +109,7 @@ workflow PROCESS_SNVS {
                 tuple(meta, vcf, [])
             }
     }
-
+    // ANNOTATE WITH ENSEMBL VEP
     ENSEMBLVEP_VEP (
         ch_ensembl_vep_in,
         val_genome,
