@@ -66,6 +66,7 @@ Initial release of Clinical-Genomics/oncorefiner, created with the [nf-core](htt
 - [#201](https://github.com/Clinical-Genomics/oncorefiner/pull/201) Added a centralised parameter validation by introducing a `customParamsValidation` wrapper function that calls all individual parameter validation functions.
 - [#202](https://github.com/Clinical-Genomics/oncorefiner/pull/202) Added `validateNormalFiles` utils function to validate the normal input parameters, by applying the all or none logic. The function calls two other individual validation functions, `hasAnyNormalFiles` and `checkAllNormalFiles`. Partial input raises an error and the pipeline fails during initialisation.
 - [#204](https://github.com/Clinical-Genomics/oncorefiner/pull/204) Added snv_vcf_tbi and sv_vcf_tbi parameters for VCF index files.
+- [#205](https://github.com/Clinical-Genomics/oncorefiner/pull/205) Updated README, usage and output documentation for external users.
 
 ### `Changed`
 
