@@ -46,9 +46,9 @@ workflow PROCESS_SNVS {
     val_cadd_resources         // string:  [optional]  path to CADD resources directory
     val_genome                 // string:  [required]  genome assembly (e.g. "GRCh38")
     val_run_genmod_score_snv   // boolean: [required]  whether to skip VCF_ANNOTATE_SCORE_GENMOD process for SNVs
+    val_skip_research_filtering // boolean: [optional]  whether to skip research filtering for SNVs
     val_species                // string:  [required]  species (e.g. "homo_sapiens")
     val_vep_cache_version      // string:  [required]  version of vep cache to use (e.g. "107")
-    val_skip_research_filtering // boolean: [optional]  whether to skip research filtering
 
     main:
     // Annotate with custom databases
@@ -62,7 +62,6 @@ workflow PROCESS_SNVS {
 
     VCFANNO (ch_vcfanno_in, ch_vcfanno_toml, ch_vcfanno_lua, ch_vcfanno_resources)
 
-    // Optional research filtering for SNVs
     VCFANNO.out.vcf
         .join(VCFANNO.out.tbi)
         .map { meta, vcf, tbi ->
@@ -70,6 +69,7 @@ workflow PROCESS_SNVS {
             }
         .set { ch_research_filtering_in }
 
+    // Optional research filtering for SNVs
     if (val_skip_research_filtering) { // Skip research filtering is true
         ch_annotation_in = ch_research_filtering_in.map { meta, vcf, _tbi ->
             tuple(meta, vcf)
