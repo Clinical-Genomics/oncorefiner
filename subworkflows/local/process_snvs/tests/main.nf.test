@@ -174,7 +174,7 @@ nextflow_workflow {
                 input[15] = 'GRCh38'
                 input[16] = true
                 input[17] = 'homo_sapiens'
-                input[18] = '115',
+                input[18] = '115'
                 input[19] = false
                 """
             }
